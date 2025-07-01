@@ -27,6 +27,25 @@ app.get("/api/health", async (req, res) => {
     }
 })
 
+// GET - /api/users - get all users
+app.get("/api/users", async (req, res) => {
+    try {
+        // connect to the database
+        const connect = await dbConnect()
+
+        // .find()method 
+        const userList = await connect.find({}).toArray()
+
+        // if successful return status
+        res.status(201).json({
+            message: "users found!",
+            userList
+        })
+    } catch (error) {
+        console.error(error)
+    }
+})
+
 // POST - /api/create - create a new user in the MongoDB instance
 app.post("/api/create", async (req, res) => {
     try {
